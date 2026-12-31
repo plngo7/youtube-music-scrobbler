@@ -328,7 +328,7 @@ class ImprovedProcess:
         except Exception as error:
             logger.error(f"An error occurred while fetching history: {error}")
             return False
-
+        logger.info("History date labels: %s", Counter(song.get('playedAt') for song in history))
         today_songs = [song for song in history if is_today_song(song.get('playedAt'))]
         
         if not today_songs:
